@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Fardhan Rasyid</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: white; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00f3ff; /* Cyan Neon */
+            text-shadow: 0 0 10px #00f3ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: #00f3ff;
+            text-shadow: 0 0 8px #00f3ff;
+        }
+
+        /* --- HERO SECTION (BLACK HOLE) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Black Hole Animation Pure CSS */
+        .blackhole {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #000 30%, #1a0b2e 60%, #000 80%);
+            box-shadow: 0 0 60px 20px rgba(138, 43, 226, 0.4), inset 0 0 50px #000;
+            z-index: -1;
+            animation: pulse 4s infinite ease-in-out;
+        }
+
+        .accretion-disk {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top: 4px solid #00f3ff;
+            border-bottom: 4px solid #ff00de;
+            animation: spin 3s linear infinite;
+            opacity: 0.3;
+            z-index: -2;
+        }
+
+        /* Hero Text Animation */
+        .hero h1 {
+            font-size: 5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            background: linear-gradient(90deg, #fff, #00f3ff, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s infinite linear;
+            margin-bottom: 10px;
+        }
+
+        .typing-text {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-top: 10px;
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 80px 10%;
+            min-height: 80vh;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #ff00de;
+            text-shadow: 0 0 15px rgba(255, 0, 222, 0.5);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: #00f3ff;
+            margin: 10px auto 0;
+            box-shadow: 0 0 10px #00f3ff;
+        }
+
+        /* --- ABOUT ME --- */
+        #about {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            backdrop-filter: blur(5px);
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #00f3ff;
+            font-weight: bold;
+        }
+
+        /* --- AESTHETIC PORTFOLIO --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 300px;
+            background-color: #111;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 2rem;
+            transition: 0.4s;
+        }
+
+        /* Placeholder Aesthetic Image Simulation */
+        .gallery-item:nth-child(1) { background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); }
+        .gallery-item:nth-child(2) { background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%); }
+        .gallery-item:nth-child(3) { background: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%); }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+            border-color: #00f3ff;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        /* --- 7 VIDEO FILES SECTION --- */
+        #videos .section-title {
+            margin-bottom: 30px;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: #0a0a0a;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .video-card:hover {
+            border-color: #ff00de;
+        }
+
+        .video-card video {
+            width: 100%;
+            height: 250px;
+            background: #000;
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .video-label {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #888;
+            text-align: center;
+        }
+
+        /* --- CONTACT --- */
+        #contact {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-container {
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .contact-box {
+            background: linear-gradient(145deg, #111, #0a0a0a);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #333;
+        }
+
+        .contact-item {
+            margin: 20px 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            color: #00f3ff;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: #00f3ff;
+            color: #000;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background: #fff;
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.8);
+            transform: translateY(-3px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: #000;
+            color: #555;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        @keyframes shine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .accretion-disk { width: 400px; height: 400px; }
+            .blackhole { width: 300px; height: 300px; }
+        }
+    </style>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">FR_.</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#portfolio">Aesthetic</a>
+            <a href="#videos">Videos</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="blackhole"></div>
+        <div class="accretion-disk"></div>
+        
+        <h1>Fardhan Rasyid</h1>
+        <div class="typing-text">Video Editor | Content Creator</div>
+        
+        <!-- Scroll Down Indicator -->
+        <div style="position: absolute; bottom: 30px; animation: bounce 2s infinite;">
+            <i class="fas fa-chevron-down" style="color: #00f3ff; font-size: 2rem;"></i>
+        </div>
+    </header>
+
+    <!-- About Me Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p>
+                Halo, saya <span class="highlight">Fardhan Rasyid</span>. Saya adalah seorang <span class="highlight">Video Editor</span> profesional yang berfokus pada pembuatan konten estetik dan storytelling yang kuat.
+            </p>
+            <p>
+                Saya memiliki kemampuan untuk mengubah rekaman mentah menjadi karya visual yang menarik dan profesional. Mulai dari editing musik video, vlog, hingga konten media sosial, saya siap memberikan yang terbaik untuk kualitas visual Anda.
+            </p>
+        </div>
+    </section>
+
+    <!-- Aesthetic Portfolio Section -->
+    <section id="portfolio">
+        <h2 class="section-title">Hasil Editing Aesthetic</h2>
+        <div class="gallery-grid">
+            <!-- 3 Placeholder untuk Aesthetic (Gambar) -->
+            <div class="gallery-item">
+                <i class="fas fa-image"></i> Project 1
+            </div>
+            <div class="gallery-item">
+                <i class="fas fa-image"></i> Project 2
+            </div>
+            <div class="gallery-item">
+                <i class="fas fa-image"></i> Project 3
+            </div>
+            <!-- Tambahkan lebih banyak sesuai kebutuhan -->
+        </div>
+    </section>
+
+    <!-- 7 Video Files Section -->
+    <section id="videos">
+        <h2 class="section-title">Hasil Editing Video</h2>
+        <div class="video-grid">
+            <!-- Video 1 -->
+            <div class="video-card">
+                <!-- Ganti src="" dengan link video Anda -->
+                <video controls poster="https://via.placeholder.com/640x360/000000/FFFFFF?text=Video+1">
+                    <source src="video1.mp4" type="video/mp4">
+                    Browser tidak mendukung video.
+                </video>
+                <div class="video-label">Project Video 1</div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-card">
+                <video controls poster="https://via.placeholder.com/640x360/111111/FFFFFF?text=Video+2">
+                    <source src="video2.mp4" type="video/mp4">
+                </video>
+                <div class="video-label">Project Video 2</div>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="video-card">
+                <video controls poster="https://via.placeholder.com/640x360/222222/FFFFFF?text=Video+3">
+                    <source src="video3.mp4" type="video/mp4">
+                </video>
+                <div class="video-label">Project Video 3</div>
+            </div>
+
+            <!-- Video 4 -->
+            <div class="video-card">
+                <video controls poster="https://via.placeholder.com/640x360/333333/FFFFFF?text=Video+4">
+                    <source src="video4.mp4" type="video/mp4">
+                </video>
+                <div class="video-label">Project Video 4</div>
+            </div>
+
+            <!-- Video 5 -->
+            <div class="video-card">
+                <video controls poster="https://via.placeholder.com/640x360/444444/FFFFFF?text=Video+5">
+                    <source src="video5.mp4" type="video/mp4">
+                </video>
+                <div class="video-label">Project Video 5</div>
+            </div>
+
+            <!-- Video 6 -->
+            <div class="video-card">
+                <video controls poster="https://via.placeholder.com/640x360/555555/FFFFFF?text=Video+6">
+                    <source src="video6.mp4" type="video/mp4">
+                </video>
+                <div class="video-label">Project Video 6</div>
+            </div>
+
+            <!-- Video 7 -->
+            <div class="video-card">
+                <video controls poster="https://via.placeholder.com/640x360/666666/FFFFFF?text=Video+7">
+                    <source src="video7.mp4" type="video/mp4">
+                </video>
+                <div class="video-label">Project Video 7</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="contact-container">
+            <div class="contact-box">
+                <p style="margin-bottom: 20px; color: #aaa;">Hubungi saya untuk kerjasama atau konsultasi proyek.</p>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>rasyid070508@gmail.com</span>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>0895414522664</span>
+                </div>
+
+                <a href="https://wa.me/62895414522664" class="btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Hubungi via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Fardhan Rasyid. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Smooth Scroll Script -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e
